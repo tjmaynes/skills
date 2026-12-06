@@ -34,7 +34,7 @@
 - `.git/` and other VCS artifacts omitted for clarity.
 - Skill bundles:
   - `skills/agent-context-generator/` — Generates project-level AGENTS.md context with tree snapshots and follow-up checklists.
-  - `skills/resume-builder/` - Creates general CVs and tailored resumes from career evidence.
+  - `skills/resume-builder/` - Creates job-tailored resumes from career evidence.
   - `skills/feature-map-generator/` - Maps user-facing features to code and repeatable verification steps.
   - `skills/superblog/` — Generates blog posts and cross-platform social copy.
 - Regenerate this snapshot after structural changes with `tree --gitignore -a -L 3`.

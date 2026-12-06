@@ -36,7 +36,7 @@ A curated collection of structured skills that guide Claude through complex deve
 ## Available Skills
 
 ### resume-builder
-**Use this when:** You want a general CV or a job-tailored resume based on career evidence.
+**Use this when:** You want a job-tailored resume based on career evidence.
 
 See [the skill guide](skills/resume-builder/SKILL.md) and its [fictional example](skills/resume-builder/examples/career.yaml).
 

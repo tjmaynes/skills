@@ -19,7 +19,6 @@ employers:
     name: Example Co.
     url: https://example.test
     industry: Software
-    cv: true
     positions:
       - position: Senior Software Engineer
         location: Remote
