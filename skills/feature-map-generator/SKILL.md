@@ -25,7 +25,7 @@ See the [CodeGraph CLI reference](https://colbymchenry.github.io/codegraph/refer
 
 ## Phase 2 - Write or update the map
 
-Use the existing map and conventions when present. Otherwise create `docs/FEATURE_MAP.md`. For large repositories, keep that file as an index and link to per-app or per-area maps when a single file is hard to scan. Keep scoped updates local to the requested entries and preserve unrelated notes. Follow the repository's generation workflow if the existing map is marked as generated.
+Use the existing map and conventions when present. Otherwise create `docs/FEATURES.md`. For large repositories, keep that file as an index and link to per-app or per-area maps when a single file is hard to scan. Keep scoped updates local to the requested entries and preserve unrelated notes. Follow the repository's generation workflow if the existing map is marked as generated.
 
 Give each feature a heading at the level appropriate to its section and include these fields. Resolve Markdown links relative to the generated file.
 

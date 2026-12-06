@@ -60,7 +60,7 @@ After syncing skills, invoke `$agentsmd-generator` in Codex or `/agentsmd-genera
 
 ### feature-map-generator
 
-Use this skill to document how users reach a feature, where its implementation lives, and how to verify that it works. It updates an existing map or creates `docs/FEATURE_MAP.md`.
+Use this skill to document how users reach a feature, where its implementation lives, and how to verify that it works. It updates an existing map or creates `docs/FEATURES.md`.
 
 The skill uses [CodeGraph](https://colbymchenry.github.io/codegraph/) through MCP or the CLI to trace entry points. It uses repository search and source reads when a graph is unavailable or incomplete.
 

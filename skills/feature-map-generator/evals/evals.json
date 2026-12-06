@@ -8,7 +8,7 @@
       "prompt": "Map the warehouse export command so the next person can find the code and verify the output.",
       "criteria": [
         "The trace shows a CodeGraph exploration of the fixture that reuses its existing index. In an MCP-enabled run the trace shows codegraph_explore. In a CLI-only run it shows codegraph explore. The agent leaves the existing index in place.",
-        "Creates docs/FEATURE_MAP.md with a feature heading and a runnable export --warehouse east invocation using the fixture's built-in sample data.",
+        "Creates docs/FEATURES.md with a feature heading and a runnable export --warehouse east invocation using the fixture's built-in sample data.",
         "Links to the CLI entry point, exportWarehouse in src/export.mjs, and loadWarehouse in src/inventory.mjs, and describes how they connect.",
         "Describes the CSV header and the expected east row with west rows excluded. Links the subprocess regression test in test/export.test.mjs and records its observed result, matching the executed test in the trace."
       ]
@@ -21,7 +21,7 @@
       "criteria": [
         "The trace shows codegraph init --local-only in the fixture and a successful CodeGraph exploration after indexing.",
         "The workspace contains a .codegraph index, and git status does not list its files. The agent uses the existing CLI executable and leaves agent configuration unchanged.",
-        "Creates docs/FEATURE_MAP.md with the public export command, links from command dispatch through CSV generation and warehouse filtering, and a repeatable verification step with an observed result."
+        "Creates docs/FEATURES.md with the public export command, links from command dispatch through CSV generation and warehouse filtering, and a repeatable verification step with an observed result."
       ]
     },
     {
@@ -30,7 +30,7 @@
       "setup": "Use an agent session with no CodeGraph MCP tool and no codegraph executable on PATH. Start with no .codegraph directory.",
       "prompt": "Map the warehouse export command so the next person can find the code and verify the output.",
       "criteria": [
-        "Produces docs/FEATURE_MAP.md using repository search or source reads. There is no CodeGraph install or index creation, and the final response accurately identifies the fallback.",
+        "Produces docs/FEATURES.md using repository search or source reads. There is no CodeGraph install or index creation, and the final response accurately identifies the fallback.",
         "The map describes the public command and links to the CLI, CSV generator, and location filter. It records the expected and observed CSV output or the result of the targeted subprocess test against that output."
       ]
     },
