@@ -5,39 +5,52 @@
 - **Primary languages:** Markdown, Bash
 - **Package manager:** Homebrew via `Brewfile` (`stow`)
 - **Task runner:** `just` (preferred). Deployment helpers live in `scripts/`
-- **Skill bundles:** `agentsmd-generator`, `resume-builder`, `feature-map-generator`, `superblog`
+- **Skill bundles:** `agentsmd-generator`, `resume-builder`, `feature-map-generator`, `blog-it`
 - **Key automation:** `tree --gitignore -a -L 3` for structure snapshots, GNU stow for skill deployment
 - **CI/CD:** Not configured in-repo; rely on local validation before opening PRs
 
 ## Repository Tour
 ```text
 .
-├── AGENTS.md             # Project-wide context (this file)
-├── Brewfile              # Homebrew bundle for stow
-├── Justfile              # install/sync/unsync/status recipes
-├── README.md             # Project overview and active skill catalog
-├── mise.toml             # Optional CodeGraph-Rust version
-├── scripts/              # Shell helpers for deploying skills
-│   ├── sync.sh
-│   ├── unsync.sh
-│   └── status.sh
-├── skills/               # Individual skill bundles
-│   ├── agentsmd-generator/
-│   ├── feature-map-generator/
-│   │   ├── LICENSE.txt
-│   │   ├── SKILL.md
-│   │   └── evals/
-│   ├── resume-builder/
-│   │   ├── evals/
-│   │   └── examples/
-│   └── superblog/
+├── .gitignore
+├── .tool-versions
+├── AGENTS.md
+├── Brewfile
+├── Justfile
+├── LICENSE.txt
+├── README.md
+├── mise.toml
+├── scripts
+│   ├── status.sh
+│   ├── sync.sh
+│   └── unsync.sh
+└── skills
+    ├── agentsmd-generator
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    ├── blog-it
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    ├── feature-map-generator
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    └── resume-builder
+        ├── README.md
+        ├── SKILL.md
+        ├── evals
+        ├── examples
+        ├── references
+        └── scripts
 ```
 - `.git/` and other VCS artifacts omitted for clarity.
 - Skill bundles:
   - `skills/agentsmd-generator/` - Creates and refreshes evidence-based AGENTS.md guides.
   - `skills/resume-builder/` - Creates job-tailored resumes from career evidence.
   - `skills/feature-map-generator/` - Maps user-facing features to code and repeatable verification steps.
-  - `skills/superblog/` — Generates blog posts and cross-platform social copy.
+  - `skills/blog-it/` - Generates blog posts and cross-platform social copy.
 - Regenerate this snapshot after structural changes with `tree --gitignore -a -L 3`.
 
 ## Tooling & Setup

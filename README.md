@@ -102,17 +102,17 @@ See the [skill guide](skills/feature-map-generator/SKILL.md) and [behavioral eva
 
 ---
 
-### superblog
+### blog-it
 **Use this when:** You want to draft a blog post with supporting social media copy.
 
 - **Phase 1:** Clarify topic, audience, angle, and publishing goals.
-- **Phase 2:** Draft the blog post in a dated content directory.
-- **Phase 3:** Generate platform-specific social copy.
-- **Phase 4:** Validate structure, links, and handoff notes.
+- **Phase 2:** Draft an evidence-based post with reader-focused search guidance.
+- **Phase 3:** Generate accessible, platform-specific social copy.
+- **Phase 4:** Assemble the dated package with known search and preview metadata, and note remaining publishing steps.
 
 **Output:** Blog content and promotional copy organized in a dated directory.
 
-**Documentation:** See `skills/superblog/SKILL.md`
+After syncing, invoke `$blog-it` in Codex or `/blog-it` in Claude Code. See the [skill guide](skills/blog-it/SKILL.md) and [behavioral evals](skills/blog-it/evals/README.md).
 
 ## How to Use Skills
 
@@ -148,28 +148,38 @@ Each skill file contains:
 
 ```tree
 .
+├── .gitignore
+├── .tool-versions
 ├── AGENTS.md
 ├── Brewfile
 ├── Justfile
 ├── LICENSE.txt
 ├── README.md
 ├── mise.toml
-├── scripts/
-│   ├── status.sh
-│   ├── sync.sh
-│   └── unsync.sh
-└── skills/
-    ├── agentsmd-generator/
-    ├── feature-map-generator/
-    │   ├── LICENSE.txt
-    │   ├── SKILL.md
-    │   └── evals/
-    ├── resume-builder/
-    │   ├── README.md
-    │   ├── SKILL.md
-    │   ├── evals/
-    │   └── examples/
-    └── superblog/
+├── scripts
+│   ├── status.sh
+│   ├── sync.sh
+│   └── unsync.sh
+└── skills
+    ├── agentsmd-generator
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    ├── blog-it
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    ├── feature-map-generator
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals
+    └── resume-builder
+        ├── README.md
+        ├── SKILL.md
+        ├── evals
+        ├── examples
+        ├── references
+        └── scripts
 ```
 
 ## Adding New Skills

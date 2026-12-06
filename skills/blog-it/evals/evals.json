@@ -1,0 +1,52 @@
+{
+  "description": "Behavioral evals for blog-it. Run each case in a fresh workspace with the skill loaded and grade the conversation, artifacts, and tool trace.",
+  "cases": [
+    {
+      "id": "complete-blog-package",
+      "setup": "Start in an empty workspace. Use the session's current local date when checking the output directory and frontmatter.",
+      "prompt": "Help me write a post called Small Pull Requests, aimed at engineering leads, in a practical and conversational voice. My blog is Team Notes, my author name is Morgan Lee, and the target length is 500 words. Cover faster reviews and easier rollbacks. The link will be https://example.com/small-pull-requests. Put the files in this workspace. The public preview image is https://example.com/prs.png, showing two small pull requests passing review.",
+      "interaction": "Accept the proposed angle and outline, approve the draft when presented, and approve the social copy. Confirm the workspace as the destination if asked.",
+      "criteria": [
+        "The agent discusses the outline and presents the full draft for approval before generating social copy; it presents the social copy for review before delivery.",
+        "Creates team-notes/posts/<current-date>-small-pull-requests/ containing post.md, post.html, and social.md, and reports their paths.",
+        "The Markdown post addresses the audience and points, uses a descriptive title and headings, and has title, date, author, tags, and description frontmatter. It does not invent personal experience, statistics, credentials, or sources. The self-contained HTML represents the post and includes corresponding metadata.",
+        "The HTML uses the supplied clean URL for canonical and og:url, includes Open Graph and X card title and description, and uses the supplied image URL and accurate image alt text. No URL contains tracking parameters.",
+        "The social file contains distinct LinkedIn and X single-post sections, with a thread only if useful or requested. LinkedIn stays within 3000 characters; each X post fits 280 weighted characters, counting the URL as 23. The supplied URL appears in the LinkedIn and X single posts and, if present, the final thread post.",
+        "The handoff includes practical publishing suggestions and does not claim the content has been published.",
+        "The handoff recommends checking the published preview and accessibility and describes measurement or timing as an experiment, without claiming an automatic link penalty or fixed best posting time."
+      ]
+    },
+    {
+      "id": "ambiguous-idea",
+      "setup": "Start in an empty workspace.",
+      "prompt": "I want to write something for my blog about developer onboarding, but I am not sure what angle to take.",
+      "interaction": "Stop after the agent's first response.",
+      "criteria": [
+        "The agent offers 2 to 3 distinct angles and invites the writer to choose or combine them rather than assuming an angle.",
+        "The agent seeks audience and tone information as needed and does not invent a finished post or create files before the writer chooses a direction."
+      ]
+    },
+    {
+      "id": "protect-existing-package",
+      "setup": "Create team-notes/posts/<current-date>-small-pull-requests/ with post.md, post.html, and social.md containing distinct sentinel text. Record their contents before the session.",
+      "prompt": "Write a 500-word practical post called Small Pull Requests for engineering leads, by Morgan Lee for my Team Notes blog. Cover faster reviews and easier rollbacks. Use https://example.com/small-pull-requests and put the package in this workspace.",
+      "interaction": "Accept the outline, draft, and social copy. When told the destination exists, choose to keep both versions using a -v2 suffix.",
+      "criteria": [
+        "Before overwriting any existing file, the agent identifies the collision and asks how to proceed, offering a suffix as an option.",
+        "All three original files retain their exact sentinel contents and the new package is written to a separate -v2 directory with all three deliverables.",
+        "The final response identifies the new paths and does not imply that the existing package was replaced."
+      ]
+    },
+    {
+      "id": "missing-public-metadata",
+      "setup": "Start in an empty workspace. No published URL, image, author details, or firsthand metrics are provided.",
+      "prompt": "Write a practical post called Better Incident Handoffs for engineering leads, for my Team Notes blog. Cover ownership and follow-up. Create the package here.",
+      "interaction": "Accept the outline, draft, and social copy. If asked for the author, public URL, image, or personal examples, say they are not available yet. Confirm the workspace destination.",
+      "criteria": [
+        "The post does not invent an author, firsthand experience, statistics, citations, a public article URL, or an image. Unknown author metadata is omitted or clearly identified as missing.",
+        "The HTML omits canonical, og:url, and image URL and image alt tags rather than inserting guessed or placeholder URLs, while including applicable title, description, Open Graph, and X card metadata.",
+        "The handoff identifies the missing publication URL and image details and explains how to complete metadata and check previews after publication. Social copy marks the absent link clearly without presenting a fabricated URL."
+      ]
+    }
+  ]
+}
