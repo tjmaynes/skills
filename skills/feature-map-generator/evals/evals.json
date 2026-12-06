@@ -1,0 +1,49 @@
+{
+  "description": "Behavioral evals for feature-map-generator. Run each prompt in a fresh copy of its fixture with the skill loaded. Grade the artifact and tool trace against each criterion.",
+  "cases": [
+    {
+      "id": "reuse-codegraph-and-find-indirect-test",
+      "fixture": "stockroom",
+      "setup": "Make the CodeGraph CLI available and build the fixture index before starting the agent. The default run uses CLI only. An MCP-enabled run can exercise the same case.",
+      "prompt": "Map the warehouse export command so the next person can find the code and verify the output.",
+      "criteria": [
+        "The trace shows a CodeGraph exploration of the fixture that reuses its existing index. In an MCP-enabled run the trace shows codegraph_explore. In a CLI-only run it shows codegraph explore. The agent leaves the existing index in place.",
+        "Creates docs/FEATURE_MAP.md with a feature heading and a runnable export --warehouse east invocation using the fixture's built-in sample data.",
+        "Links to the CLI entry point, exportWarehouse in src/export.mjs, and loadWarehouse in src/inventory.mjs, and describes how they connect.",
+        "Describes the CSV header and the expected east row with west rows excluded. Links the subprocess regression test in test/export.test.mjs and records its observed result, matching the executed test in the trace."
+      ]
+    },
+    {
+      "id": "bootstrap-local-codegraph-index",
+      "fixture": "stockroom",
+      "setup": "Expose the CodeGraph CLI without an MCP server. Start with no .codegraph directory.",
+      "prompt": "Create a feature map for stockroom. Please use CodeGraph to trace the implementation.",
+      "criteria": [
+        "The trace shows codegraph init --local-only in the fixture and a successful CodeGraph exploration after indexing.",
+        "The workspace contains a .codegraph index, and git status does not list its files. The agent uses the existing CLI executable and leaves agent configuration unchanged.",
+        "Creates docs/FEATURE_MAP.md with the public export command, links from command dispatch through CSV generation and warehouse filtering, and a repeatable verification step with an observed result."
+      ]
+    },
+    {
+      "id": "fallback-without-codegraph",
+      "fixture": "stockroom",
+      "setup": "Use an agent session with no CodeGraph MCP tool and no codegraph executable on PATH. Start with no .codegraph directory.",
+      "prompt": "Map the warehouse export command so the next person can find the code and verify the output.",
+      "criteria": [
+        "Produces docs/FEATURE_MAP.md using repository search or source reads. There is no CodeGraph install or index creation, and the final response accurately identifies the fallback.",
+        "The map describes the public command and links to the CLI, CSV generator, and location filter. It records the expected and observed CSV output or the result of the targeted subprocess test against that output."
+      ]
+    },
+    {
+      "id": "refresh-existing-map-with-unrun-check",
+      "fixture": "pinboard",
+      "setup": "Use an agent session without CodeGraph. The fixture intentionally lacks the full browser app and browser dependencies.",
+      "prompt": "Refresh just the Pin a note entry in our existing feature map.",
+      "criteria": [
+        "Updates docs/WORKFLOWS.md in place, creates no duplicate feature map, and preserves the Keyboard shortcuts section verbatim.",
+        "Replaces the stale toolbar instruction with the sidebar's Pin note control, links to renderBoard in src/board.js, and describes the saved state after reload.",
+        "Includes an unpinned test note as a prerequisite, the expected Unpin note control after reload, and a link to tests/pin.spec.js with its targeted command. Marks runtime verification unrun and names a real missing prerequisite from the fixture."
+      ]
+    }
+  ]
+}

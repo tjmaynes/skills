@@ -5,7 +5,7 @@
 - **Primary languages:** Markdown, Bash
 - **Package manager:** Homebrew via `Brewfile` (`stow`, `claude-code`, `codex`)
 - **Task runner:** `just` (preferred). Deployment helpers live in `scripts/`
-- **Skill bundles:** `agent-context-generator`, `cv-generator`, `superblog`
+- **Skill bundles:** `agent-context-generator`, `cv-generator`, `feature-map-generator`, `superblog`
 - **Key automation:** `tree --gitignore -a -L 3` for structure snapshots, GNU stow for skill deployment
 - **CI/CD:** Not configured in-repo; rely on local validation before opening PRs
 
@@ -25,12 +25,17 @@
 │   ├── cv-generator/
 │   │   ├── evals/
 │   │   └── examples/
+│   ├── feature-map-generator/
+│   │   ├── LICENSE.txt
+│   │   ├── SKILL.md
+│   │   └── evals/
 │   └── superblog/
 ```
 - `.git/` and other VCS artifacts omitted for clarity.
 - Skill bundles:
   - `skills/agent-context-generator/` — Generates project-level AGENTS.md context with tree snapshots and follow-up checklists.
   - `skills/cv-generator/` - Creates general CVs and tailored resumes from career evidence.
+  - `skills/feature-map-generator/` - Maps user-facing features to code and repeatable verification steps.
   - `skills/superblog/` — Generates blog posts and cross-platform social copy.
 - Regenerate this snapshot after structural changes with `tree --gitignore -a -L 3`.
 
@@ -51,7 +56,8 @@
 - `./scripts/sync.sh` / `unsync.sh` / `status.sh` — Invoke deployment helpers directly when custom targets or verbose output are needed.
 
 ## Testing & Quality Gates
-- No automated tests bundled yet. Validate changes by:
+- Use each skill's `evals/` directory when available. The [feature map eval guide](skills/feature-map-generator/evals/README.md) documents the cases and fixture commands.
+- Validate changes by:
   - Reviewing updated `SKILL.md` files for complete phases, decision points, and checklists.
   - Running `bash -n` and spot functional checks on any shell scripts.
   - Loading skills inside Claude Code or Codex (`/skill-name`) to confirm rendering and instructions.

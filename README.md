@@ -56,6 +56,18 @@ See [the skill guide](skills/cv-generator/SKILL.md) and its [fictional example](
 
 ---
 
+### feature-map-generator
+
+Use this skill to document how users reach a feature, where its implementation lives, and how to verify that it works. It updates an existing map or creates `docs/FEATURE_MAP.md`.
+
+The skill uses [CodeGraph](https://colbymchenry.github.io/codegraph/) through MCP or the CLI to trace entry points. It uses repository search and source reads when a graph is unavailable or incomplete.
+
+After syncing skills, open your target repository and invoke `$feature-map-generator` in Codex or `/feature-map-generator` in Claude Code. You can start with one workflow, such as “Map the checkout flow and show how to verify it locally.”
+
+See the [skill guide](skills/feature-map-generator/SKILL.md) and [behavioral evals](skills/feature-map-generator/evals/README.md).
+
+---
+
 ### morning-paper-generator
 **Use this when:** Someone wants to start a new Julia Cameron-style morning pages session and needs a dated markdown entry with a fresh prompt.
 
@@ -150,6 +162,10 @@ Each skill file contains:
     │   ├── README.md
     │   ├── evals/
     │   └── examples/
+    ├── feature-map-generator/
+    │   ├── LICENSE.txt
+    │   ├── SKILL.md
+    │   └── evals/
     └── superblog/
 ```
 

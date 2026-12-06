@@ -1,0 +1,8 @@
+{
+  "name": "pinboard-eval-fixture",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "test:e2e": "playwright test"
+  }
+}

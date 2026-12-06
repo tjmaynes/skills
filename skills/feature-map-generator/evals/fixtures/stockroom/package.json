@@ -1,0 +1,7 @@
+{
+  "name": "stockroom-eval-fixture",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
