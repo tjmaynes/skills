@@ -48,17 +48,13 @@ See [the skill guide](skills/resume-builder/SKILL.md) and its [fictional example
 
 ---
 
-### agent-context-generator
-**Use this when:** A repository needs a clear `AGENTS.md` or the existing guidance is out of date.
+### agentsmd-generator
 
-- **Phase 1:** Audit the repo (README, automation, testing) and generate a `.gitignore`-aware tree snapshot.
-- **Phase 2:** Plan the opinionated AGENTS structure (Quick Facts → Repository Tour → Tooling → Tasks → Testing → Workflow → Docs → Finish Checklist).
-- **Phase 3:** Compose the guide using the templated sections, calling out unresolved questions for the maintainer.
-- **Phase 4:** Validate instructions, confirm README/conventional commit reminders, and summarize changes to the user.
+Use this skill to create or refresh an `AGENTS.md` guide grounded in the repository's actual conventions and tooling. It preserves relevant existing instructions, keeps shared guidance concise, and links to domain-specific documentation when useful.
 
-**Output:** Updated or newly created `AGENTS.md` scoped appropriately for the directory.
+When an existing [CodeGraph](https://colbymchenry.github.io/codegraph/) index is available, the skill uses it to explore entry points and their relationships. It falls back to repository search and source reads when no usable graph is available, and does not create or refresh an index.
 
-**Documentation:** See `skills/agent-context-generator/SKILL.md`
+After syncing skills, invoke `$agentsmd-generator` in Codex or `/agentsmd-generator` in Claude Code. See the [skill guide](skills/agentsmd-generator/SKILL.md) and [behavioral evals](skills/agentsmd-generator/evals/README.md).
 
 ---
 
@@ -163,7 +159,7 @@ Each skill file contains:
 │   ├── sync.sh
 │   └── unsync.sh
 └── skills/
-    ├── agent-context-generator/
+    ├── agentsmd-generator/
     ├── feature-map-generator/
     │   ├── LICENSE.txt
     │   ├── SKILL.md

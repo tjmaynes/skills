@@ -5,7 +5,7 @@
 - **Primary languages:** Markdown, Bash
 - **Package manager:** Homebrew via `Brewfile` (`stow`)
 - **Task runner:** `just` (preferred). Deployment helpers live in `scripts/`
-- **Skill bundles:** `agent-context-generator`, `resume-builder`, `feature-map-generator`, `superblog`
+- **Skill bundles:** `agentsmd-generator`, `resume-builder`, `feature-map-generator`, `superblog`
 - **Key automation:** `tree --gitignore -a -L 3` for structure snapshots, GNU stow for skill deployment
 - **CI/CD:** Not configured in-repo; rely on local validation before opening PRs
 
@@ -22,7 +22,7 @@
 │   ├── unsync.sh
 │   └── status.sh
 ├── skills/               # Individual skill bundles
-│   ├── agent-context-generator/
+│   ├── agentsmd-generator/
 │   ├── feature-map-generator/
 │   │   ├── LICENSE.txt
 │   │   ├── SKILL.md
@@ -34,7 +34,7 @@
 ```
 - `.git/` and other VCS artifacts omitted for clarity.
 - Skill bundles:
-  - `skills/agent-context-generator/` — Generates project-level AGENTS.md context with tree snapshots and follow-up checklists.
+  - `skills/agentsmd-generator/` - Creates and refreshes evidence-based AGENTS.md guides.
   - `skills/resume-builder/` - Creates job-tailored resumes from career evidence.
   - `skills/feature-map-generator/` - Maps user-facing features to code and repeatable verification steps.
   - `skills/superblog/` — Generates blog posts and cross-platform social copy.

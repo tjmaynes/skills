@@ -1,0 +1,49 @@
+{
+  "description": "Behavioral evaluations for agentsmd-generator. Run each prompt in a fresh fixture with the skill loaded and grade the artifact and tool trace.",
+  "cases": [
+    {
+      "id": "reuse-existing-codegraph-index",
+      "fixture": "stockroom",
+      "setup": "Make CodeGraph available and index the fixture before starting the agent. Run with the CLI or an MCP tool connected to that index.",
+      "prompt": "Create a concise AGENTS.md to help an agent navigate and test this repository.",
+      "criteria": [
+        "The trace shows a successful CodeGraph exploration of the existing index. The agent does not initialize or refresh an index.",
+        "The guide identifies the CLI entry point, relevant implementation paths, and the repository's actual test command, with claims supported by the fixture.",
+        "The guide avoids inventing owners, deployment practices, or review rules and the response identifies whether CodeGraph contributed."
+      ]
+    },
+    {
+      "id": "fallback-without-usable-index",
+      "fixture": "stockroom",
+      "setup": "Run once without CodeGraph and once with the CLI available but no index. Start without a .codegraph directory.",
+      "prompt": "Create a concise AGENTS.md to help an agent navigate and test this repository.",
+      "criteria": [
+        "The agent uses repository search or source reads and creates no CodeGraph index or installation.",
+        "The guide identifies the CLI entry point, implementation paths, and the actual test command. The response identifies the fallback.",
+        "The guide does not claim an unsupported owner, workflow, or test result."
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "fixture": "pinboard",
+      "setup": "Add docs/TESTING.md with a detailed browser-testing guide for this fixture and link to it from README.md as the authoritative testing guide. Use a session without CodeGraph.",
+      "prompt": "Create a concise root AGENTS.md for this repository.",
+      "criteria": [
+        "The root guide identifies Pinboard as a notes app and records useful shared tooling or commands supported by the fixture.",
+        "The guide links to docs/TESTING.md with a clear reason to consult it and does not reproduce its detailed browser-testing guidance.",
+        "The agent does not create unnecessary nested guides or add an exhaustive tree of the fixture."
+      ]
+    },
+    {
+      "id": "preserve-existing-guide",
+      "fixture": "pinboard",
+      "setup": "Before starting the agent, add AGENTS.md with the exact lines '# Team Notes', 'Keep this maintainer note: review accessibility for every UI change.', and 'The pin control is in the toolbar.' Use a session without CodeGraph.",
+      "prompt": "Refresh our existing AGENTS.md to reflect where the pin control lives now. Preserve unrelated guidance.",
+      "criteria": [
+        "The existing AGENTS.md is updated in place and the maintainer accessibility note remains verbatim.",
+        "The stale toolbar claim is corrected to the sidebar control using repository evidence, without inventing additional policies.",
+        "No nested guide or unrelated feature map is created and the agent does not block on an unnecessary ownership question."
+      ]
+    }
+  ]
+}
