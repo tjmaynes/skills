@@ -14,6 +14,12 @@ A curated collection of structured skills that guide Claude through complex deve
    ```
    This installs `stow` via Homebrew.
 
+   To install the optional CodeGraph-Rust CLI for work in this repository,
+   install [mise](https://mise.jdx.dev/) and run `mise install`. The pinned
+   version is specified in `mise.toml`. This is a different project from the
+   CodeGraph used by the skills below; their CLI commands and indexes are not
+   necessarily compatible.
+
 2. **Deploy skills:**
    ```bash
    just sync
@@ -151,6 +157,7 @@ Each skill file contains:
 ├── Justfile
 ├── LICENSE.txt
 ├── README.md
+├── mise.toml
 ├── scripts/
 │   ├── status.sh
 │   ├── sync.sh

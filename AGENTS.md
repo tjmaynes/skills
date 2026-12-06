@@ -16,6 +16,7 @@
 ├── Brewfile              # Homebrew bundle for stow
 ├── Justfile              # install/sync/unsync/status recipes
 ├── README.md             # Project overview and active skill catalog
+├── mise.toml             # Optional CodeGraph-Rust version
 ├── scripts/              # Shell helpers for deploying skills
 │   ├── sync.sh
 │   ├── unsync.sh
@@ -42,6 +43,7 @@
 ## Tooling & Setup
 - **System requirements:** macOS or Linux with Homebrew installed (`brew --version`).
 - **Install dependencies:** `just install` (installs `stow`).
+- **Optional CodeGraph-Rust CLI:** `mise install` installs the version pinned in `mise.toml`. This is a different project from the CodeGraph referenced by the skills; do not assume their commands or indexes are compatible.
 - **Skill deployment:** `just sync` symlinks `skills/` into `~/.agents/skills` via GNU stow. If the `claude` command is available, it also symlinks them into `~/.claude/skills`.
 - **Secrets/config:** No secrets tracked here. Downstream skills should document their own environment variables.
 - **CLI permissions:** `.claude/settings.local.json` enumerates whitelisted shell commands for Claude/Codex; extend it if new automation is required.
