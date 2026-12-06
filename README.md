@@ -12,7 +12,7 @@ A curated collection of structured skills that guide Claude through complex deve
    ```bash
    just install
    ```
-   This installs `stow`, `claude-code`, and `codex` via Homebrew.
+   This installs `stow` via Homebrew.
 
 2. **Deploy skills:**
    ```bash

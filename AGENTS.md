@@ -3,7 +3,7 @@
 
 ## Quick Facts
 - **Primary languages:** Markdown, Bash
-- **Package manager:** Homebrew via `Brewfile` (`stow`, `claude-code`, `codex`)
+- **Package manager:** Homebrew via `Brewfile` (`stow`)
 - **Task runner:** `just` (preferred). Deployment helpers live in `scripts/`
 - **Skill bundles:** `agent-context-generator`, `resume-builder`, `feature-map-generator`, `superblog`
 - **Key automation:** `tree --gitignore -a -L 3` for structure snapshots, GNU stow for skill deployment
@@ -13,7 +13,7 @@
 ```text
 .
 ├── AGENTS.md             # Project-wide context (this file)
-├── Brewfile              # Homebrew bundle for stow, claude-code, codex
+├── Brewfile              # Homebrew bundle for stow
 ├── Justfile              # install/sync/unsync/status recipes
 ├── README.md             # Project overview and active skill catalog
 ├── scripts/              # Shell helpers for deploying skills
@@ -41,7 +41,7 @@
 
 ## Tooling & Setup
 - **System requirements:** macOS or Linux with Homebrew installed (`brew --version`).
-- **Install dependencies:** `just install` (installs `stow`, `claude-code`, `codex`).
+- **Install dependencies:** `just install` (installs `stow`).
 - **Skill deployment:** `just sync` symlinks `skills/` into `~/.agents/skills` via GNU stow. If the `claude` command is available, it also symlinks them into `~/.claude/skills`.
 - **Secrets/config:** No secrets tracked here. Downstream skills should document their own environment variables.
 - **CLI permissions:** `.claude/settings.local.json` enumerates whitelisted shell commands for Claude/Codex; extend it if new automation is required.
