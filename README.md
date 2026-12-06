@@ -35,10 +35,10 @@ A curated collection of structured skills that guide Claude through complex deve
 
 ## Available Skills
 
-### cv-generator
+### resume-builder
 **Use this when:** You want a general CV or a job-tailored resume based on career evidence.
 
-See [the skill guide](skills/cv-generator/SKILL.md) and its [fictional example](skills/cv-generator/examples/career.yaml).
+See [the skill guide](skills/resume-builder/SKILL.md) and its [fictional example](skills/resume-builder/examples/career.yaml).
 
 ---
 
@@ -157,15 +157,15 @@ Each skill file contains:
 │   └── unsync.sh
 └── skills/
     ├── agent-context-generator/
-    ├── cv-generator/
-    │   ├── SKILL.md
-    │   ├── README.md
-    │   ├── evals/
-    │   └── examples/
     ├── feature-map-generator/
     │   ├── LICENSE.txt
     │   ├── SKILL.md
     │   └── evals/
+    ├── resume-builder/
+    │   ├── README.md
+    │   ├── SKILL.md
+    │   ├── evals/
+    │   └── examples/
     └── superblog/
 ```
 

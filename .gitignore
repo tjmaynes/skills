@@ -6,9 +6,9 @@
 /docs/
 /plans/
 
-# CV generator artifacts and local Python environments
-/skills/cv-generator/build/
-/skills/cv-generator/resumes/
+# Resume builder artifacts and local Python environments
+/skills/resume-builder/build/
+/skills/resume-builder/resumes/
 __pycache__/
 *.py[cod]
 .venv/

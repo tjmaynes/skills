@@ -1,9 +1,9 @@
 ---
-name: cv-generator
+name: resume-builder
 description: Generates and updates CVs and tailored resumes from career evidence in YAML. Use when creating a general CV or tailoring a resume to a job description or job posting URL.
 ---
 
-# CV generator
+# Resume builder
 
 Treat the active project repository as the project root, even when an explicit input is elsewhere. Paths under `build/` are relative to the directory containing this skill file; paths under `docs/` are relative to the project root. Resolve relative input paths from the project root and use absolute paths when rendering.
 
@@ -20,7 +20,7 @@ Check prerequisites before preparing artifacts. If a required tool is unavailabl
 - Resolve the career evidence file before any document preparation: use the user-provided input path if supplied; otherwise use `career.yaml` in the project root if present, then `references/career.yaml` in the project root. If an explicit path is missing or unreadable, report that path and stop; do not fall back. If neither default exists, stop early and report that no career YAML input was found and request a file path.
 - The resolved input is the source of career evidence. This guide defines how agents turn it into CVs and application resumes.
 - Prepare RenderCV YAML directly from the source and render it locally. Do not recreate a permanent generator script, hardcoded content table, or separate CV highlight field.
-- The maintained skill files are `SKILL.md` and `README.md`; the project career source is maintained separately. Keep intermediates in ignored `build/` and final documents in ignored `docs/cv-generator/` at the repository root.
+- The maintained skill files are `SKILL.md` and `README.md`; the project career source is maintained separately. Keep intermediates in ignored `build/` and final documents in ignored `docs/resume-builder/` at the repository root.
 - Resolve the skill and repository root paths, including when reached through a symlink. Use absolute paths in RenderCV commands to avoid its input-relative path resolution.
 - Keep career evidence, client records, and application materials local. Do not upload, publish, submit applications, or contact employers without explicit authorization.
 
@@ -106,12 +106,12 @@ locale:
 
 1. Read the resolved career input, validate its structure and the selected evidence, and apply the general CV rules above.
 2. Write a RenderCV input with top-level `cv`, `design`, and `locale` fields to `build/rendercv.yaml`. Populate `cv.sections` with the prepared entries. This file is a disposable build artifact, not another source of career facts.
-3. From the skill directory, set `REPO_ROOT` to the absolute repository root and create `"$REPO_ROOT/docs/cv-generator"`. Render:
+3. From the skill directory, set `REPO_ROOT` to the absolute repository root and create `"$REPO_ROOT/docs/resume-builder"`. Render:
 
    ```sh
    uv run --python 3.13 --with 'rendercv[full]==2.8' rendercv render \
      "$PWD/build/rendercv.yaml" \
-     --pdf-path "$REPO_ROOT/docs/cv-generator/cv.pdf" \
+     --pdf-path "$REPO_ROOT/docs/resume-builder/cv.pdf" \
      --typst-path "$PWD/build/cv.typ" \
      --output-folder "$PWD/build/rendercv" \
      --dont-generate-html --dont-generate-markdown --dont-generate-png
@@ -126,7 +126,7 @@ locale:
 - Assess fit and ATS coverage against the job description using supported evidence and report gaps. These assessments do not apply to routine general CV regeneration.
 - Select and edit claims using source evidence. Use job keywords only where supported. Keep general CV flags and evidence independent of job-specific tailoring.
 - Propose changes to established employer, education, or certification selection rules. Exclude expired certifications by default from tailored resumes, or label them accurately when historical relevance matters; preserve source expiration dates.
-- Save approved applications as `docs/cv-generator/resumes/<short-description-company-job-role>/resume.yaml` and `resume.pdf`, using a safe descriptive slug. Preserve existing application directories unless the user explicitly requests a revision.
+- Save approved applications as `docs/resume-builder/resumes/<short-description-company-job-role>/resume.yaml` and `resume.pdf`, using a safe descriptive slug. Preserve existing application directories unless the user explicitly requests a revision.
 - Render the application YAML directly with the same uv-managed RenderCV command, using absolute input/output paths and a separate intermediate folder under `build/`.
 - Application YAML is an approved snapshot: later edits to the resolved career input do not automatically update it. Refresh it only within the user's requested scope.
 
@@ -137,6 +137,6 @@ locale:
 - Regenerate affected PDFs after content or design changes. Render every page to images and inspect for clipping, overlap, orphaned headings, broken links, poor spacing, and unreadable text. Text extraction alone does not verify layout.
 - Aim for a readable two-page general CV, but do not discard requested content or reduce readability merely to hit a page count. Report the actual page count.
 - General CVs and application resumes remain separate artifacts. Never publish or replace website files as a side effect of local document preparation.
-- Keep `build/`, `docs/cv-generator/`, Python bytecode, and local environments ignored. Inspect Git status, preserve unrelated changes, and commit or publish only when requested.
+- Keep `build/`, `docs/resume-builder/`, Python bytecode, and local environments ignored. Inspect Git status, preserve unrelated changes, and commit or publish only when requested.
 - Update this guide and `README.md` when source conventions, commands, design defaults, or output paths change. Do not restore a parallel set of document rules in a script.
 - In the handoff, summarize changes, checks actually completed, and unresolved evidence or rendering issues. Link only verified output files and report PDF page counts.

@@ -1,6 +1,6 @@
-# CV Generator agent skill
+# Resume Builder agent skill
 
-CV Generator helps an agent create a general CV or a resume tailored to a job description using career evidence in YAML. It prepares RenderCV input, renders a PDF locally, and checks the result. [SKILL.md](SKILL.md) contains the authoritative workflow and document rules.
+Resume Builder helps an agent create a general CV or a resume tailored to a job description using career evidence in YAML. It prepares RenderCV input, renders a PDF locally, and checks the result. [SKILL.md](SKILL.md) contains the authoritative workflow and document rules.
 
 This is an agent skill, not a standalone command-line generator. The agent selects and edits content from the evidence before rendering; running RenderCV alone does not prepare or update that content.
 
@@ -8,9 +8,9 @@ This is an agent skill, not a standalone command-line generator. The agent selec
 
 Make this directory available to your agent as a project skill, then ask it to create a document. For example:
 
-- “Use the cv-generator skill to generate my general CV.”
-- “Use the cv-generator skill to tailor my resume to this job posting: `<URL>`.”
-- “Use the cv-generator skill with `path/to/career.yaml` to create my CV.”
+- “Use the resume-builder skill to generate my general CV.”
+- “Use the resume-builder skill to tailor my resume to this job posting: `<URL>`.”
+- “Use the resume-builder skill with `path/to/career.yaml` to create my CV.”
 
 For a tailored resume, provide a complete job description or an accessible link. If the link cannot be read, the agent will request the text. It will assess fit against the evidence and should not invent qualifications.
 
@@ -39,8 +39,8 @@ Reuse an existing suitable environment where possible. The skill does not requir
 
 Paths below are relative to the active project root unless noted otherwise:
 
-- `docs/cv-generator/cv.pdf`: general CV.
-- `docs/cv-generator/resumes/<short-description-company-job-role>/resume.yaml` and `resume.pdf`: tailored application snapshot.
+- `docs/resume-builder/cv.pdf`: general CV.
+- `docs/resume-builder/resumes/<short-description-company-job-role>/resume.yaml` and `resume.pdf`: tailored application snapshot.
 - `build/` inside the skill directory: disposable RenderCV input and intermediates.
 
 The agent validates the source and output, then inspects every rendered page. Existing application snapshots are not automatically updated when the source changes. The agent preserves existing application directories unless asked to revise them.
